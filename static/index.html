@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedBus - Bus Booking Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">RedBus</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-page="search">Search</button>
+                <button class="nav-btn" data-page="routes">Routes</button>
+                <button class="nav-btn" data-page="bookings">Bookings</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Search Page -->
+        <div id="search-page" class="page active">
+            <h1>Search Buses</h1>
+            <form id="search-form" class="search-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="source">From</label>
+                        <input type="text" id="source" name="source" placeholder="Source city" value="Bangalore" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">To</label>
+                        <input type="text" id="destination" name="destination" placeholder="Destination city" value="Chennai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+            
+            <div id="search-results" class="results-container"></div>
+        </div>
+
+        <!-- Routes Page -->
+        <div id="routes-page" class="page">
+            <h1>All Routes</h1>
+            <form id="routes-filter-form" class="filter-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="routes-source">Source</label>
+                        <input type="text" id="routes-source" name="source" placeholder="Filter by source">
+                    </div>
+                    <div class="form-group">
+                        <label for="routes-destination">Destination</label>
+                        <input type="text" id="routes-destination" name="destination" placeholder="Filter by destination">
+                    </div>
+                    <div class="form-group">
+                        <label for="routes-date">Date</label>
+                        <input type="text" id="routes-date" name="date" placeholder="DDMMYYYY">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+            </form>
+            
+            <div id="routes-results" class="results-container"></div>
+        </div>
+
+        <!-- Bookings Page -->
+        <div id="bookings-page" class="page">
+            <h1>My Bookings</h1>
+            <div id="bookings-results" class="results-container"></div>
+        </div>
+    </main>
+
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Confirm Booking</h2>
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button id="confirm-btn" class="btn btn-primary">Confirm</button>
+                <button id="cancel-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
+
